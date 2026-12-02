@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias - Análisis Inferencial de Datos</title>
+    <style>
+        :root {
+            --primary: #073b8f;
+            --primary-dark: #052b6b;
+            --secondary: #1769c2;
+            --accent: #f6c515;
+            --bg: #eef4fb;
+            --card: #ffffff;
+            --text: #182b49;
+            --muted: #53657d;
+            --border: #d7e3f2;
+            --success-bg: #ecfdf5;
+            --success-border: #10b981;
+            --warn-bg: #fffbeb;
+            --warn-border: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            overflow-x: hidden;
+            background-image: linear-gradient(180deg, #e9f1fb 0, var(--bg) 260px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 28px 56px;
+        }
+
+        /* Portada */
+        .hero {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--secondary) 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 0 42px 38px;
+            margin-bottom: 22px;
+            box-shadow: 0 16px 34px rgba(7, 59, 143, 0.18);
+            border: 1px solid rgba(255,255,255,.18);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            right: -130px;
+            bottom: -210px;
+            border: 2px solid rgba(255,255,255,.12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 34px rgba(255,255,255,.04), 0 0 0 68px rgba(255,255,255,.025);
+        }
+
+        .hero-brand {
+            margin: 0 -42px 30px;
+            background: #ffffff;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .hero-brand img {
+            display: block;
+            width: 100%;
+            max-height: 92px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffe173;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            margin: 0 0 10px;
+            max-width: 830px;
+            font-size: clamp(27px, 4vw, 40px);
+            line-height: 1.25;
+        }
+
+        .hero p.subtitle {
+            margin: 0 0 22px;
+            font-size: 16px;
+            max-width: 900px;
+            color: #e8f1ff;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 12px;
+            padding: 14px 18px;
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-meta div span {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+        }
+
+        /* Tabla de contenido */
+        .toc {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--secondary);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 16px rgba(22, 72, 133, .06);
+        }
+
+        .toc h2 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 8px 18px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .toc-grid a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .toc-grid a:hover {
+            text-decoration: underline;
+        }
+
+        /* Tarjetas de sección */
+        .section {
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px rgba(22, 72, 133, 0.06);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .section-num {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 7px;
+            box-shadow: 0 4px 8px rgba(7, 59, 143, .16);
+        }
+
+        p {
+            margin: 0 0 12px;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 14px;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        /* Grid de KPIs / Variables */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        .kpi-card {
+            background: linear-gradient(145deg, #f8fbff, #edf4fc);
+            border: 1px solid #d4e3f4;
+            border-top: 3px solid var(--secondary);
+            border-radius: 11px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 12px rgba(22, 72, 133, .05);
+        }
+
+        .kpi-card .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .kpi-card .value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 4px 0;
+        }
+
+        .kpi-card .desc {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Cajas destacadas */
+        .box-info {
+            background: #eff6ff;
+            border-left: 4px solid var(--secondary);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .box-success {
+            background: var(--success-bg);
+            border-left: 4px solid var(--success-border);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .box-warn {
+            background: var(--warn-bg);
+            border-left: 4px solid var(--warn-border);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 14px 0;
+        }
+
+        .resource-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .resource-links a {
+            display: block;
+            padding: 12px 14px;
+            border: 1px solid #cbdced;
+            border-radius: 9px;
+            background: #f7fbff;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .resource-links a:hover {
+            background: #e8f2ff;
+            border-color: var(--secondary);
+        }
+
+        /* El resumen visible se alinea con la formulación y las salidas del Colab. */
+        #contexto { display: flex; flex-direction: column; }
+        #contexto > h2, #conclusiones > h2 { order: -1; }
+        #contexto > .box-info:nth-of-type(2), #contexto > ul:nth-of-type(2) { display: none; }
+        .container > .box-info { display: none; }
+        #conclusiones { display: flex; flex-direction: column; }
+        #conclusiones > ol { display: none; }
+        .figure-box:has(img[src*="grafica_histograma_colab"]) .figure-caption,
+        .figure-box:has(img[src*="grafica_boxplot_colab"]) .figure-caption,
+        .figure-box:has(img[src*="grafica_correlacion_colab"]) .figure-caption { font-size: 0; }
+        .figure-box:has(img[src*="grafica_histograma_colab"]) .figure-caption::after {
+            content: 'Figura 1. Histograma con curva KDE del puntaje de matematicas, exportado de la salida del Colab.';
+            font-size: 13px;
+        }
+        .figure-box:has(img[src*="grafica_boxplot_colab"]) .figure-caption::after {
+            content: 'Figura 2. Boxplot por estado del curso: el grupo completed muestra mayor mediana y promedio, con dispersion similar.';
+            font-size: 13px;
+        }
+        .figure-box:has(img[src*="grafica_correlacion_colab"]) .figure-caption::after {
+            content: 'Figura 3. Diagrama de dispersion lectura-escritura del Colab. La correlacion de Pearson es r = 0.955, una asociacion positiva fuerte.';
+            font-size: 13px;
+        }
+        #descriptiva { display: flex; flex-direction: column; }
+        #descriptiva > h2 { order: -1; }
+        #descriptiva > .table-wrap tbody tr:nth-child(n+8) { display: none; }
+        #supuestos .figure-box { display: none; }
+        #conclusiones > p, #conclusiones > ol { display: none; }
+        #referencias ul.ref-list:nth-of-type(2) { display: none; }
+
+        /* Tablas */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 14px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #ffffff;
+            text-align: left;
+            padding: 11px 14px;
+        }
+
+        td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .figure-box {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            background: #ffffff;
+            margin: 18px 0;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(22, 72, 133, .05);
+        }
+
+        .figure-box img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .figure-caption {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .ref-list li {
+            padding-left: 24px;
+            text-indent: -24px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        code {
+            color: var(--primary-dark);
+            background: #e8f1fc;
+            border-radius: 4px;
+            padding: 1px 5px;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 14px 12px 36px; }
+            .hero { padding: 0 22px 28px; border-radius: 14px; }
+            .hero-brand { margin: 0 -22px 24px; }
+            .hero-brand img { min-height: 58px; object-fit: cover; }
+            .section { padding: 20px 18px; }
+            .section-title { font-size: 18px; }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .container {
+                padding: 8px 12px;
+            }
+
+            .section,
+            .toc,
+            .hero,
+            .figure-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PORTADA -->
+        <header class="hero" id="portada">
+            <div class="hero-brand">
+                <img src="./uniminuto.png" alt="Corporación Universitaria Minuto de Dios - UNIMINUTO">
+            </div>
+            <div class="hero-badge">UNIMINUTO • Fundamentos para IA</div>
+            <h1>Portafolio de Evidencias: Análisis Inferencial de Datos</h1>
+            <p class="subtitle">
+                Analisis estadístico del impacto del curso preparatorio en el rendimiento académico en matemáticas
+                mediante estadística descriptiva, validación de supuestos, contrastes no paramétricos y visualización en
+                Python.
+            </p>
+            <div class="hero-meta">
+                <div><span>Estudiante</span><strong>Oscar Andrés Caicedo Bedoya</strong></div>
+                <div><span>Curso</span><strong>Fundamentos para IA</strong></div>
+                <div><span>Actividad</span><strong>Semana 6 · Portafolio de evidencias</strong></div>
+                <div><span>Dataset (CSV)</span><strong>StudentsPerformance.csv (N = 1,000)</strong></div>
+                <div><span>Nivel de Significancia</span><strong>α = 0.05 (Bilateral)</strong></div>
+            </div>
+        </header>
+
+        <!-- TABLA DE CONTENIDO -->
+        <nav class="toc" id="indice">
+            <h2>Tabla de Contenido</h2>
+            <ul class="toc-grid">
+                <li><a href="#introduccion">1. Introducción</a></li>
+                <li><a href="#contexto">2. Contexto, Problema e Hipótesis</a></li>
+                <li><a href="#variables">3. Variables y Descripción de la Muestra</a></li>
+                <li><a href="#descriptiva">4. Estadística Descriptiva y Visualización</a></li>
+                <li><a href="#supuestos">5. Evaluación de Supuestos Estadísticos</a></li>
+                <li><a href="#resultados">6. Prueba Inferencial y Resultados</a></li>
+                <li><a href="#conclusiones">7. Conclusiones y Reflexión Crítica</a></li>
+                <li><a href="#referencias">8. Referencias Bibliográficas (APA)</a></li>
+                <li><a href="#recursos">9. Recursos y trazabilidad</a></li>
+            </ul>
+        </nav>
+
+        <!-- 1. INTRODUCCIÓN -->
+        <section class="section" id="introduccion">
+            <h2 class="section-title"><span class="section-num">1</span> Introducción</h2>
+            <p>
+                <strong>Propósito del portafolio:</strong> Compilar de manera estructurada, trazable y reproducible los
+                resultados del análisis inferencial realizado sobre el conjunto de datos
+                <code>StudentsPerformance.csv</code>, integrando métricas descriptivas, diagnóstico de supuestos,
+                contraste de hipótesis y visualizaciones desarrolladas en Google Colab.
+            </p>
+            <p>
+                <strong>Importancia del análisis inferencial en la toma de decisiones basada en datos:</strong> Mientras
+                la estadística descriptiva resume únicamente lo observado en una muestra, la estadística inferencial
+                permite evaluar si las diferencias detectadas entre grupos son estadísticamente significativas o
+                atribuibles al azar muestral bajo un umbral de error controlado (α = 0.05), respaldando decisiones
+                académicas y analíticas con rigor cuantitativo.
+            </p>
+            <p>
+                <strong>Contexto del dataset y problema planteado:</strong> El dataset registra el desempeño de 1000 estudiantes en 
+                tres exámenes estandarizados (matemáticas, lectura y escritura), junto con variables de contexto socioeducativo, 
+                entre ellas si el estudiante completó un curso de preparación para el examen.
+
+                El problema a responder con inferencia, se quiere establecer si la participación en el curso de preparación 
+                está asociada con un mejor desempeño en matemáticas, o si la diferencia observada entre quienes lo tomaron 
+                y quienes no podría deberse simplemente al azar muestral.
+            </p>
+        </section>
+
+        <!-- 2. CONTEXTO, PROBLEMA E HIPÓTESIS -->
+
+        <section class="section" id="contexto">
+            <div class="box-info">
+                <strong>Pregunta investigable:</strong> ¿Existe una diferencia estadísticamente significativa en el
+                puntaje de matemáticas (<code>math score</code>) entre quienes completaron el curso de preparación
+                (<code>completed</code>) y quienes no lo completaron (<code>none</code>)?
+            </div>
+            <ul>
+                <li><strong>H₀:</strong> la media del puntaje de matemáticas es igual entre el grupo que completó el curso de preparación y el grupo que no lo completó: μ<sub>completed</sub> = μ<sub>none</sub>.</li>
+                <li><strong>H₁:</strong> la media del puntaje de matemáticas difiere entre ambos grupos : μ<sub>completed</sub> ≠ μ<sub>none</sub>.</li>
+                <li><strong>Contraste:</strong> bilateral, con α = 0.05.</li>
+            </ul>
+        </section>
+
+        <!-- 3. VARIABLES Y MUESTRA -->
+        <section class="section" id="variables">
+            <h2 class="section-title"><span class="section-num">3</span> Identificación de Variables y Descripción de la
+                Muestra</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="label">Variable Dependiente (Y)</div>
+                    <div class="value">math score</div>
+                    <div class="desc">Numérica continua (escala entera de 0 a 100 puntos).</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">Variable Independiente (X)</div>
+                    <div class="value">test preparation</div>
+                    <div class="desc">Categórica nominal dicotómica: <code>completed</code> vs. <code>none</code>.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">Grupo Completed</div>
+                    <div class="value">n₁ = 358</div>
+                    <div class="desc">35.8 % de la muestra total; 0 valores nulos.</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">Grupo None</div>
+                    <div class="value">n₂ = 642</div>
+                    <div class="desc">64.2 % de la muestra total; 0 duplicados en el CSV.</div>
+                </div>
+            </div>
+            <p>
+                No se aplicó ningún criterio adicional de inclusión/exclusión, se utilizó la totalidad de los 1000 registros 
+                del dataset, dado que no hay valores nulos, ni duplicados en las variables analizadas.
+                
+                La muestra queda compuesta por 642 estudiantes que no tomaron el curso (none) 64.2% 
+                La muestra queda compuesta por 358 estudiantes que si tomaron el curso (completed). 35.8%
+            </p>
+        </section>
+
+        <!-- 4. ESTADÍSTICA DESCRIPTIVA Y VISUALIZACIÓN -->
+        <section class="section" id="descriptiva">
+            <div class="notebook-summary">
+                <p>La salida de <code>df.describe()</code> resume las tres calificaciones de toda la muestra (N = 1,000):</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Estadístico</th><th>Matemáticas</th><th>Lectura</th><th>Escritura</th></tr></thead>
+                        <tbody>
+                            <tr><td>n</td><td class="num">1,000</td><td class="num">1,000</td><td class="num">1,000</td></tr>
+                            <tr><td>Media</td><td class="num">66.089</td><td class="num">69.169</td><td class="num">68.054</td></tr>
+                            <tr><td>Desviación estándar</td><td class="num">15.163</td><td class="num">14.600</td><td class="num">15.196</td></tr>
+                            <tr><td>Mínimo</td><td class="num">0</td><td class="num">17</td><td class="num">10</td></tr>
+                            <tr><td>Q1 (25 %)</td><td class="num">57</td><td class="num">59</td><td class="num">57.75</td></tr>
+                            <tr><td>Mediana (50 %)</td><td class="num">66</td><td class="num">70</td><td class="num">69</td></tr>
+                            <tr><td>Q3 (75 %)</td><td class="num">77</td><td class="num">79</td><td class="num">79</td></tr>
+                            <tr><td>Máximo</td><td class="num">100</td><td class="num">100</td><td class="num">100</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>La siguiente tabla corresponde a <code>groupby("test preparation course")["math score"].describe()</code> para comparar matemáticas entre grupos.</p>
+            </div>
+            <h2 class="section-title"><span class="section-num">4</span> Estadística Descriptiva y Visualización de
+                Datos</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Métrica Estadística</th>
+                            <th class="num">Completed (Curso Completado, n = 358)</th>
+                            <th class="num">None (Sin Curso, n = 642)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Media</strong></td>
+                            <td class="num">69.696</td>
+                            <td class="num">64.078</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Desviación Estándar</strong></td>
+                            <td class="num">14.445</td>
+                            <td class="num">15.192</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mediana</strong></td>
+                            <td class="num">69.000</td>
+                            <td class="num">64.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mínimo</strong></td>
+                            <td class="num">23.000</td>
+                            <td class="num">0.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Máximo</strong></td>
+                            <td class="num">100.000</td>
+                            <td class="num">100.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Q1 (Percentil 25)</strong></td>
+                            <td class="num">60.000</td>
+                            <td class="num">54.000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Q3 (Percentil 75)</strong></td>
+                            <td class="num">79.000</td>
+                            <td class="num">74.750</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="figure-box">
+                <img src="./grafica_histograma_colab.png"
+                    alt="Histograma con KDE, boxplot con media y gráfico de violín por curso preparatorio">
+                <div class="figure-caption">
+                    <strong>Figura 1.</strong> Distribución de densidad (Histograma), el histograma muestra una distribución 
+                    del puntaje de matemáticas razonablemente simétrica, cercana a una campana, aunque con cierta variabilidad.
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. EVALUACIÓN DE SUPUESTOS -->
+        <div class="figure-box">
+                <img src="./grafica_boxplot_colab.png" alt="Diagrama de caja del puntaje de matematicas por curso de preparacion">
+            <div class="figure-caption">
+                <strong>Figura 2.</strong> El boxplot evidencia que el grupo completed tiene una mediana y un promedio superiores
+                al grupo none , con una dispersión similar entre ambos grupos.
+            </div>
+        </div>
+
+        <section class="section" id="supuestos">
+            <h2 class="section-title"><span class="section-num">5</span> Evaluación de Supuestos y Selección de la
+                Prueba</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Supuesto Evaluado</th>
+                            <th>Prueba Aplicada</th>
+                            <th class="num">Estadístico</th>
+                            <th class="num">p-value</th>
+                            <th>Diagnóstico (α = 0.05)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Normalidad (<code>completed</code>)</td>
+                            <td>Shapiro-Wilk</td>
+                            <td class="num">W = 0.9937</td>
+                            <td class="num">0.13935</td>
+                            <td>Cumple normalidad (p &gt; 0.05)</td>
+                        </tr>
+                        <tr>
+                            <td>Normalidad (<code>none</code>)</td>
+                            <td>Shapiro-Wilk</td>
+                            <td class="num">W = 0.99212</td>
+                            <td class="num">0.00175</td>
+                            <td>No cumple normalidad (p &lt; 0.05)</td>
+                        </tr>
+                        <tr>
+                            <td>Homogeneidad de varianzas</td>
+                            <td>Levene</td>
+                            <td class="num">W = 0.53302</td>
+                            <td class="num">0.46551</td>
+                            <td>Varianzas homogéneas (p &gt; 0.05)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="figure-box">
+                <img src="./grafica_correlacion_colab.png" alt="Diagrama de dispersion de puntajes de lectura y escritura">
+                <div class="figure-caption">
+                    <strong>Figura 3.</strong> Gráficos Q-Q (<em>Quantile-Quantile Plots</em>) frente a la distribución
+                    normal teórica para los grupos <code>completed</code> (izquierda) y <code>none</code> (derecha). En
+                    el grupo <code>none</code> se observan desviaciones en la cola inferior frente a la línea de
+                    referencia, coherentes con el rechazo de normalidad en Shapiro-Wilk (p = 0.00175).
+                </div>
+            </div>
+
+            <p>
+                <strong>Justificación de la prueba inferencial:</strong> Aunque las varianzas son homogéneas según la
+                prueba de Levene (p = 0.46551), el grupo <code>none</code> incumple el supuesto de normalidad a α = 0.05
+                en Shapiro-Wilk (p = 0.00175). Por ello, se selecciona como prueba principal la alternativa no
+                paramétrica <strong>U de Mann-Whitney</strong>. Debido al tamaño muestral, la prueba t de Student se
+                reporta como verificación de robustez, tal como se documenta en el notebook.
+            </p>
+        </section>
+
+        <!-- 6. RESULTADOS E INTERPRETACIÓN -->
+        <section class="section" id="resultados">
+            <h2 class="section-title"><span class="section-num">6</span> Presentación e Interpretación de Resultados
+            </h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="label">Prueba Seleccionada</div>
+                    <div class="value" style="font-size:17px;">U de Mann-Whitney</div>
+                    <div class="desc">Contraste bilateral no paramétrico</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">Estadístico U</div>
+                    <div class="value">91,424.00</div>
+                    <div class="desc">Prueba bilateral; resultado reportado por SciPy</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">p-value Obtenido</div>
+                    <div class="value">8.02 × 10⁻⁸</div>
+                    <div class="desc">Altamente significativo (p &lt; 0.05)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="label">Diferencia observada de medias (completed − none)</div>
+                    <div class="value">+5.62 puntos</div>
+                    <div class="desc">69.70 completed − 64.08 none</div>
+                </div>
+            </div>
+
+            <div class="box-success">
+                <strong>Decisión estadística:</strong> Dado que <em>p</em> = 8.01517 × 10⁻⁸ &lt; α = 0.05, <strong>se
+                    rechaza la Hipótesis Nula (H₀)</strong>. Existe evidencia estadística altamente significativa de que
+                el puntaje de matemáticas difiere entre quienes completaron el curso preparatorio (mediana = 69.0; media
+                = 69.70) y quienes no lo realizaron (mediana = 64.0; media = 64.08).
+                La diferencia descriptiva de medias, calculada como completed Menos none, es 69.6955 − 64.0779 =
+                +5.6176 puntos (≈ 5.6). Mann-Whitney contrasta rangos/distribuciones, no directamente las medias.
+            </div>
+
+            <div class="box-info">
+                <strong>Comprobación complementaria:</strong> la prueba t de Student produjo <em>t</em> = -5.7046,
+                <em>p</em> = 1.536 × 10<sup>-8</sup> (gl = 998). El signo negativo corresponde al orden usado en el
+                notebook (none − completed); expresada como completed − none, la diferencia de medias es +5.6176 puntos.
+                La prueba t también rechaza la igualdad de medias y coincide en la conclusión inferencial.
+            </div>
+
+            <div class="box-warn">
+                <strong>Alcance metodológico:</strong> Debido a la naturaleza observacional del dataset, este resultado
+                demuestra una asociación estadísticamente robusta pero no prueba causalidad directa, ya que variables no
+                medidas (motivación previa, hábitos de estudio o nivel socioeconómico) pueden incidir simultáneamente.
+            </div>
+        </section>
+
+        <!-- 7. CONCLUSIONES -->
+        <section class="section" id="conclusiones">
+            <div class="box-info">
+                <strong>Conclusión inferencial:</strong> Mann–Whitney (U = 91,424; p = 8.015 × 10⁻⁸) y la prueba t
+                complementaria (t = −5.7046; gl = 998; p = 1.536 × 10⁻⁸) llevan a rechazar H₀ con α = 0.05. El grupo
+                que completó el curso obtuvo una media de 69.70 puntos, frente a 64.08 en el grupo que no lo completó;
+                la diferencia observada es de aproximadamente 5.62 puntos. El resultado indica asociación, no causalidad.
+            </div>
+            <p><strong>Aprendizaje sobre supuestos.</strong> Shapiro–Wilk rechaza normalidad para “none” (p = 0.001754),
+                pero no para “completed” (p = 0.1393). Levene no evidencia varianzas distintas (p = 0.4655). Por ello,
+                Mann–Whitney se reporta como análisis principal y la t como comprobación de robustez; ambas coinciden.</p>
+            <p><strong>Limitaciones.</strong> Los datos son observacionales y transversales: no permiten atribuir
+                causalidad al curso. Puede haber factores de confusión no medidos, y los grupos son desbalanceados
+                (642 frente a 358).</p>
+            <p><strong>Trabajo futuro.</strong> El Colab propone regresión múltiple o ANOVA de dos factores con género
+                y educación parental; análisis conjunto de los tres puntajes; y diseños cuasi-experimentales que
+                controlen confusores.</p>
+            <h2 class="section-title"><span class="section-num">7</span> Conclusiones y Reflexión Crítica</h2>
+            <div class="box-info">
+                <p><strong>Los supuestos:</strong> Validar normalidad y homogeneidad de varianzas antes de elegir
+                    una prueba inferencial es indispensable. En este caso, la normalidad no se cumplió estrictamente
+                    en uno de los grupos, por lo que se prefirió Mann-Whitney como prueba principal. Por el tamaño
+                    grande de la muestra, la prueba t complementaria llegó a la misma conclusión y reforzó la
+                    confianza en el resultado.</p>
+                <p><strong>Limitaciones del dataset:</strong> Los datos son observacionales y transversales (no
+                    experimentales), por lo que no permiten establecer causalidad entre tomar el curso y obtener
+                    mejores puntajes. Podrían existir variables de confusión no registradas —por ejemplo, motivación,
+                    apoyo familiar o acceso a recursos educativos— que expliquen parte de la diferencia observada.
+                    Además, los grupos están desbalanceados (642 frente a 358).</p>
+                <p><strong>Análisis adicionales:</strong> Con más datos o variables se podría: (1) aplicar regresión
+                    múltiple o ANOVA de dos factores incluyendo género o nivel educativo de los padres; (2) evaluar
+                    conjuntamente el efecto del curso sobre matemáticas, lectura y escritura; y (3) explorar diseños
+                    cuasi-experimentales o controles de variables confusoras para acercarse a una estimación causal
+                    más robusta. Son propuestas del notebook, no análisis ya realizados.</p>
+            </div>
+            <ol>
+                <li><strong>Aprendizaje sobre supuestos estadísticos:</strong> Verificar formalmente normalidad
+                    (Shapiro-Wilk) y homocedasticidad (Levene) antes de elegir el contraste evita aplicar pruebas
+                    paramétricas cuando existen desviaciones en la distribución, garantizando validez inferencial.</li>
+                <li><strong>Interpretación conjunta de significancia y tamaño del efecto:</strong> El <em>p-value</em>
+                    (8.02 × 10⁻⁸) confirma que la diferencia no es producto del azar, mientras que el tamaño del efecto
+                    de Rosenthal (<em>r</em> = 0.170) aporta contexto práctico al mostrar que la magnitud del efecto es
+                    moderada-baja y que otros factores también explican el rendimiento.</li>
+                <li><strong>Limitaciones del dataset:</strong> Al ser un conjunto de datos observacional sin asignación
+                    aleatoria, no contiene información sobre horas de dedicación, metodología del curso ni línea base
+                    previa del estudiante.</li>
+                <li><strong>Proyecciones y análisis futuros:</strong> Extender el análisis a las competencias de lectura
+                    (<code>reading score</code>) y escritura (<code>writing score</code>) mediante enfoques
+                    multivariados (MANOVA), y evaluar factores de múltiples categorías como
+                    <code>parental level of education</code> mediante la prueba de Kruskal-Wallis y comparaciones
+                    <em>post-hoc</em>.</li>
+            </ol>
+        </section>
+
+        <!-- 8. REFERENCIAS -->
+        <section class="section" id="referencias">
+            <h2 class="section-title"><span class="section-num">8</span> Referencias Bibliográficas (Normas APA)</h2>
+            <ul class="ref-list">
+                <li>Bedre, R. (2021). <em>ANOVA using Python (with examples)</em> [Entrada en blog]. Data science blog. <a href="https://www.reneshbedre.com/blog/anova.html" target="_blank" rel="noopener noreferrer">https://www.reneshbedre.com/blog/anova.html</a></li>
+                <li>Boschetti, A., &amp; Massaron, L. (2018). <em>Python data science essentials: A practitioner's guide covering essential data science principles, tools, and techniques</em>. Packt Publishing Ltd.</li>
+                <li>Cady, F. (2020). <em>Data science: The executive summary - A technical book for non-technical professionals</em>. John Wiley &amp; Sons, Incorporated.</li>
+                <li>Fuentes, A. (2018). <em>Become a python data analyst: Perform exploratory data analysis and gain insight into scientific computing using python</em>. Packt Publishing, Limited.</li>
+                <li>Guest Blog. (2020, 8 de junio). <em>Introduction to ANOVA for statistics and data science (with COVID-19 case study using Python)</em> [Entrada en blog]. Analytics Vidhya. <a href="https://www.analyticsvidhya.com/blog/2020/06/introduction-anova-statistics-data-science-covid-Python/" target="_blank" rel="noopener noreferrer">https://www.analyticsvidhya.com/blog/2020/06/introduction-anova-statistics-data-science-covid-Python/</a></li>
+                <li>Kaggle / spscientist. (s. f.). <em>Students performance in exams</em> [Conjunto de datos]. <a href="https://www.kaggle.com/datasets/spscientist/students-performance-in-exams" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/datasets/spscientist/students-performance-in-exams</a></li>
+            </ul>
+        </section>
+
+        <section class="section" id="recursos">
+            <h2 class="section-title"><span class="section-num">9</span> Recursos y trazabilidad</h2>
+            <p>
+                Para facilitar la revision y cumplir la indicacion de entregar un notebook reproducible, se enlazan
+                el documento orientador, el cuaderno con el codigo y las salidas, y el dataset utilizado. El notebook
+                debe publicarse con permisos de visualizacion en Colab o Jupyter antes de entregar la actividad.
+            </p>
+            <div class="resource-links">
+                <a href="./EIARV011_A6.pdf" target="_blank" rel="noopener">Ver guia y rubrica (PDF)</a>
+                <a href="./trabajo.ipynb" download>Descargar notebook de Python</a>
+                <a href="./trabajo.ipynb - Colab.pdf" target="_blank" rel="noopener">Ver exportacion del Colab (PDF)</a>
+                <a href="./StudentsPerformance.csv" download>Descargar dataset CSV</a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            Portafolio de Evidencias • Fundamentos para IA • Corporación Universitaria Minuto de Dios - UNIMINUTO
+        </footer>
+
+    </div>
+</body>
+
+</html>
