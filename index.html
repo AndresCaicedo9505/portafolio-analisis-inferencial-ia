@@ -312,25 +312,14 @@
         .container > .box-info { display: none; }
         #conclusiones { display: flex; flex-direction: column; }
         #conclusiones > ol { display: none; }
-        .figure-box:has(img[src*="grafica_histograma_colab"]) .figure-caption,
-        .figure-box:has(img[src*="grafica_boxplot_colab"]) .figure-caption,
-        .figure-box:has(img[src*="grafica_correlacion_colab"]) .figure-caption { font-size: 0; }
-        .figure-box:has(img[src*="grafica_histograma_colab"]) .figure-caption::after {
-            content: 'Figura 1. Histograma con curva KDE del puntaje de matematicas, exportado de la salida del Colab.';
-            font-size: 13px;
-        }
-        .figure-box:has(img[src*="grafica_boxplot_colab"]) .figure-caption::after {
-            content: 'Figura 2. Boxplot por estado del curso: el grupo completed muestra mayor mediana y promedio, con dispersion similar.';
-            font-size: 13px;
-        }
-        .figure-box:has(img[src*="grafica_correlacion_colab"]) .figure-caption::after {
-            content: 'Figura 3. Diagrama de dispersion lectura-escritura del Colab. La correlacion de Pearson es r = 0.955, una asociacion positiva fuerte.';
-            font-size: 13px;
-        }
         #descriptiva { display: flex; flex-direction: column; }
         #descriptiva > h2 { order: -1; }
         #descriptiva > .table-wrap tbody tr:nth-child(n+8) { display: none; }
-        #supuestos .figure-box { display: none; }
+        #supuestos .figure-caption { font-size: 0; }
+        #supuestos .figure-caption::after {
+            content: 'Figura 3. Diagrama de dispersión de lectura y escritura: se observa una asociación positiva fuerte, consistente con la correlación de Pearson reportada en el notebook (r = 0.955).';
+            font-size: 13px;
+        }
         #conclusiones > p, #conclusiones > ol { display: none; }
         #referencias ul.ref-list:nth-of-type(2) { display: none; }
 
@@ -519,6 +508,7 @@
         <!-- 2. CONTEXTO, PROBLEMA E HIPÓTESIS -->
 
         <section class="section" id="contexto">
+            <h2 class="section-title"><span class="section-num">2</span> Contexto del Dataset, Problema e Hipótesis</h2>
             <div class="box-info">
                 <strong>Pregunta investigable:</strong> ¿Existe una diferencia estadísticamente significativa en el
                 puntaje de matemáticas (<code>math score</code>) entre quienes completaron el curso de preparación
